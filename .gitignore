@@ -20,6 +20,7 @@ data/processed/*
 # Trained models
 models/*.joblib
 !models/random_forest_cv.joblib
+!models/threshold.json
 
 # Jupyter
 .ipynb_checkpoints/

@@ -116,6 +116,7 @@ def train_random_forest():
         refit=True,
         random_state=42,
         n_jobs=2,
+        return_train_score=True,
         verbose=1,
     )
 
@@ -137,6 +138,10 @@ def train_random_forest():
 
     print("Number of CV folds:", cv.get_n_splits())
 
+    print(
+        f"Mean train PR-AUC (best): "
+        f"{search.cv_results_['mean_train_score'][best_index]:.4f}"
+    )
     print("Parameter combinations:", search.n_iter)
 
     print("Total model fits:", search.n_iter * cv.get_n_splits())

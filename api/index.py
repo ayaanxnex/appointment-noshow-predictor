@@ -1,7 +1,9 @@
-﻿from datetime import date
+from datetime import date
 from pathlib import Path
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+import json
 
 import joblib
 import pandas as pd
@@ -12,7 +14,7 @@ from pydantic import BaseModel, Field
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "random_forest_cv.joblib"
 PUBLIC_DIR = ROOT_DIR / "public"
-THRESHOLD = 0.14
+THRESHOLD_PATH = ROOT_DIR / "models" / "threshold.json"
 app = FastAPI(
     title="Appointment No-Show Predictor API",
     description="Predicts the likelihood of a patient missing an appointment.",
@@ -20,6 +22,10 @@ app = FastAPI(
 )
 
 model = joblib.load(MODEL_PATH)
+
+# Threshold and test metrics are written by src/evaluation/evaluate_final.py
+META = json.loads(THRESHOLD_PATH.read_text())
+THRESHOLD = META["threshold"]
 
 # Read the exact categories learned during model training.
 preprocessor = model.named_steps["preprocessor"]
@@ -52,6 +58,14 @@ if PUBLIC_DIR.exists():
     @app.get("/")
     def home():
         return FileResponse(PUBLIC_DIR / "index.html")
+
+
+@app.get("/api/meta")
+def meta():
+    return {
+        **META,
+        "neighbourhoods": sorted(ALLOWED_CATEGORIES["Neighbourhood"]),
+    }
 
 
 @app.get("/api/health")

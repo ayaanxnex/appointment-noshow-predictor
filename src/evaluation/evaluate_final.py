@@ -1,4 +1,5 @@
 
+import json
 from pathlib import Path
 
 import joblib
@@ -20,6 +21,7 @@ TEST_PATH = Path("data/processed/test.csv")
 MODEL_PATH = Path("models/random_forest_cv.joblib")
 
 OUTPUT_PATH = Path("outputs/final_test_predictions.csv")
+THRESHOLD_PATH = Path("models/threshold.json")
 
 NUMERIC_FEATURES = [
     "Age",
@@ -158,6 +160,23 @@ def evaluate_final():
     output["NoShowProbability"] = test_probabilities
 
     output.to_csv(OUTPUT_PATH, index=False)
+
+    # Persist the threshold so the API and predict_new.py never disagree
+    THRESHOLD_PATH.write_text(
+        json.dumps(
+            {
+                "threshold": round(float(best_threshold), 2),
+                "cost_ratio_fn_to_fp": 5,
+                "test_pr_auc": round(float(average_precision_score(y_test, test_probabilities)), 4),
+                "test_roc_auc": round(float(roc_auc_score(y_test, test_probabilities)), 4),
+                "test_accuracy": round(float(accuracy_score(y_test, test_predictions)), 4),
+                "no_show_recall": round(float(tp / (tp + fn)), 4),
+                "no_show_precision": round(float(tp / (tp + fp)), 4),
+            },
+            indent=2,
+        )
+    )
+    print("Saved threshold and metrics to:", THRESHOLD_PATH)
 
     print("\nSaved test predictions to:", OUTPUT_PATH)
     print("\nFinal evaluation completed!")

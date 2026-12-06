@@ -1,403 +1,261 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#091321">
-  <meta name="description" content="Appointment No-Show Risk Intelligence powered by machine learning.">
-  <title>Attendly â€” Appointment Intelligence</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B3B3C">
+<title>Attendly: no-show risk for every appointment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B3B3C'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23FF7A59' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B3B3C; --ink-2:#2F5B5C; --paper:#F2F5F3; --card:#FFFFFF; --line:#D5DEDA;
+  --attend:#12A38B; --risk:#FF7A59; --risk-deep:#C8431F; --mint:#DDF1EB;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--risk);outline-offset:2px;border-radius:6px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:0 clamp(18px,5vw,64px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.pill{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#BFE0D8}
+.dot{width:9px;height:9px;border-radius:50%;background:#7C8F8B}
+.dot.on{background:#3EE0C0;box-shadow:0 0 0 4px rgba(62,224,192,.2)}
+.dot.off{background:var(--risk)}
+.hero{padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,64px);display:grid;gap:34px;grid-template-columns:1.25fr .75fr;align-items:end}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:.98;letter-spacing:-.035em;max-width:13ch}
+h1 em{font-style:normal;color:var(--risk)}
+.lede{color:#BFE0D8;font-size:1.08rem;max-width:44ch;margin-top:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);border-radius:16px;overflow:hidden}
+.stats div{background:var(--ink);padding:16px 18px}
+.stats b{display:block;font-family:var(--display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+.stats span{font-size:.82rem;color:#9FC9BF}
 
-  <link rel="stylesheet" href="styles.css">
+/* workspace */
+main{padding:clamp(22px,4vw,48px) clamp(18px,5vw,64px) 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;max-width:1280px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+h2{font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em;font-weight:700}
+.sub{color:var(--ink-2);font-size:.95rem;margin:4px 0 22px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:600;font-size:.92rem;margin-bottom:10px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:block;font-size:.88rem;font-weight:500;color:var(--ink-2)}
+input[type=number],input[type=date],select{width:100%;margin-top:6px;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;min-height:46px}
+input:hover,select:hover{border-color:#9DB5AE}
+.seg{display:inline-flex;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:3px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:9px 22px;border-radius:9px;font-weight:600;font-size:.92rem}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--risk)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{cursor:pointer}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;font-size:.92rem;font-weight:500;background:var(--card);transition:background .15s,border-color .15s}
+.chip input:checked+span{background:var(--mint);border-color:var(--attend);color:var(--ink);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--risk)}
+button.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--risk);color:#2A0F07;font:700 1.05rem var(--display);cursor:pointer;transition:transform .12s,background .15s}
+button.go:hover{background:#FF8D70}
+button.go:active{transform:scale(.99)}
+button.go[disabled]{opacity:.6;cursor:wait}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFE9E2;color:var(--risk-deep);font-weight:500;font-size:.93rem}
+.err.show{display:block}
+
+/* result */
+aside{position:sticky;top:20px;align-self:start}
+.gauge{width:100%;max-width:380px;margin:6px auto 0;display:block}
+.track{stroke:#E3EAE7}
+.fill{stroke:var(--attend);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.fill.high{stroke:var(--risk)}
+.num{font:800 46px var(--display);fill:var(--ink);letter-spacing:-.03em}
+.cap{font:500 12px var(--body);fill:var(--ink-2)}
+.tick{stroke:var(--ink);stroke-width:2.5}
+.verdict{margin-top:6px;text-align:center}
+.verdict h3{font-family:var(--display);font-size:1.45rem;letter-spacing:-.02em}
+.verdict p{color:var(--ink-2);margin:6px auto 0;max-width:36ch;font-size:.97rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.facts div{background:var(--paper);border-radius:14px;padding:13px 15px}
+.facts b{display:block;font-family:var(--display);font-size:1.25rem}
+.facts span{font-size:.82rem;color:var(--ink-2)}
+.note{margin-top:16px;font-size:.8rem;color:var(--ink-2)}
+@media(max-width:900px){.hero,main{grid-template-columns:1fr}aside{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-  <div class="app-shell">
-
-    <!-- SYSTEM STATUS BAR -->
-    <div class="system-bar">
-      <div class="system-left">
-        <span class="system-dot"></span>
-        <span>SYSTEM <b>LIVE</b></span>
-        <span class="system-divider">/</span>
-        <span>APPOINTMENT INTELLIGENCE</span>
-      </div>
-      <div class="system-right">
-        <span id="system-clock">MODEL CONNECTING...</span>
-      </div>
-    </div>
-
-    <!-- TOP NAVIGATION -->
-    <header class="topbar">
-      <a class="brand" href="#">
-        <span class="brand-mark">
-          <span>+</span>
-        </span>
-        <span>ATTENDLY<span class="brand-dot">.</span></span>
-      </a>
-
-      <nav class="main-nav">
-        <a class="nav-link active" href="#overview">OVERVIEW</a>
-        <a class="nav-link" href="#prediction-form">NEW PREDICTION</a>
-        <a class="nav-link" href="#results">ANALYTICS</a>
-      </nav>
-
-      <div class="nav-right">
-        <span class="model-indicator">
-          <i class="status-dot"></i>
-          RANDOM FOREST
-        </span>
-        <span class="nav-version">V1.0</span>
-      </div>
-    </header>
-
-    <main class="main-content">
-
-      <!-- PAGE INTRO -->
-      <section class="hero" id="overview">
-        <div class="hero-copy">
-          <div class="eyebrow">PREDICTIVE ANALYTICS <span>/</span> 001</div>
-          <h1>Appointment Risk<br>Intelligence<span class="heading-period">.</span></h1>
-          <p>
-            One model. Patient data. Clearer attendance signals.
-            Identify potential no-shows before they happen.
-          </p>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#prediction-form" class="outline-button">ï¼‹ New analysis</a>
-          <div class="hero-model">
-            <span class="status-dot"></span>
-            <span id="api-detail">Connecting to model...</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="data-status">
-        <span class="status-dot"></span>
-        <span id="api-status">Checking prediction service...</span>
-        <span class="status-separator">Â·</span>
-        <span>MODEL PIPELINE / RANDOM FOREST</span>
-      </div>
-
-      <!-- OVERVIEW METRICS -->
-      <section class="stats-grid">
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>01 / MODEL TYPE</span>
-            <span class="stat-symbol">â—ˆ</span>
-          </div>
-          <div class="stat-value">Random Forest</div>
-          <div class="stat-description">Trained classification pipeline</div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>02 / DECISION THRESHOLD</span>
-            <span class="stat-symbol">âŒ</span>
-          </div>
-          <div class="stat-value">14<span class="stat-unit">%</span></div>
-          <div class="stat-description">Recall-focused classification</div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>03 / TEST PR-AUC</span>
-            <span class="stat-symbol">â†—</span>
-          </div>
-          <div class="stat-value">0.3615</div>
-          <div class="stat-description">Held-out test performance</div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>04 / API STATUS</span>
-            <span class="stat-symbol">â—Ž</span>
-          </div>
-          <div class="stat-value status-value" id="api-status-card">Operational</div>
-          <div class="stat-description" id="api-card-detail">Prediction service</div>
-        </article>
-      </section>
-
-      <!-- MAIN ANALYTICS AREA -->
-      <section class="analytics-grid">
-
-        <!-- INPUT PANEL -->
-        <section class="panel form-panel" id="prediction-form">
-
-          <div class="panel-heading">
-            <div>
-              <div class="section-index">01 / INPUT PARAMETERS</div>
-              <h2>Patient & appointment data</h2>
-              <p>Configure the patient profile and appointment schedule.</p>
-            </div>
-            <span class="panel-tag">NEW ANALYSIS</span>
-          </div>
-
-          <form id="prediction-form-element">
-
-            <!-- PATIENT INFORMATION -->
-            <div class="form-section">
-              <div class="form-section-heading">
-                <span class="form-number">01</span>
-                <h3>Patient information</h3>
-                <span class="section-line"></span>
-              </div>
-
-              <div class="field-grid">
-                <label class="field">
-                  <span>Patient age</span>
-                  <input type="number" name="age" min="0" max="120" value="35" required>
-                </label>
-
-                <label class="field">
-                  <span>Gender</span>
-                  <select name="gender" required>
-                    <option value="F">Female</option>
-                    <option value="M">Male</option>
-                  </select>
-                </label>
-
-                <label class="field field-wide">
-                  <span>Neighbourhood</span>
-                  <select name="neighbourhood" id="neighbourhood" required>
-                    <option value="JARDIM CAMBURI">JARDIM CAMBURI</option>
-                  </select>
-                </label>
-
-                <label class="field">
-                  <span>Handicap level</span>
-                  <select name="handicap">
-                    <option value="0">0 â€” None</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <!-- MEDICAL INFORMATION -->
-            <div class="form-section">
-              <div class="form-section-heading">
-                <span class="form-number">02</span>
-                <h3>Medical & social indicators</h3>
-                <span class="section-line"></span>
-              </div>
-
-              <div class="toggle-grid">
-
-                <label class="toggle-field">
-                  <span class="toggle-copy">
-                    <strong>Scholarship</strong>
-                    <small>Welfare assistance</small>
-                  </span>
-                  <input type="checkbox" name="scholarship">
-                  <i class="toggle-control"></i>
-                </label>
-
-                <label class="toggle-field">
-                  <span class="toggle-copy">
-                    <strong>Hypertension</strong>
-                    <small>Recorded condition</small>
-                  </span>
-                  <input type="checkbox" name="hypertension">
-                  <i class="toggle-control"></i>
-                </label>
-
-                <label class="toggle-field">
-                  <span class="toggle-copy">
-                    <strong>Diabetes</strong>
-                    <small>Recorded condition</small>
-                  </span>
-                  <input type="checkbox" name="diabetes">
-                  <i class="toggle-control"></i>
-                </label>
-
-                <label class="toggle-field">
-                  <span class="toggle-copy">
-                    <strong>Alcoholism</strong>
-                    <small>Recorded indicator</small>
-                  </span>
-                  <input type="checkbox" name="alcoholism">
-                  <i class="toggle-control"></i>
-                </label>
-
-              </div>
-            </div>
-
-            <!-- APPOINTMENT DATES -->
-            <div class="form-section">
-              <div class="form-section-heading">
-                <span class="form-number">03</span>
-                <h3>Appointment schedule</h3>
-                <span class="section-line"></span>
-              </div>
-
-              <div class="field-grid">
-                <label class="field">
-                  <span>Scheduled date</span>
-                  <input type="date" name="scheduled_date" required>
-                </label>
-
-                <label class="field">
-                  <span>Appointment date</span>
-                  <input type="date" name="appointment_date" required>
-                </label>
-              </div>
-
-              <p class="field-hint">
-                Appointment date must be on or after the scheduled date.
-              </p>
-            </div>
-
-            <div class="form-actions">
-              <button class="primary-button" id="predict-button" type="submit">
-                <span>RUN PREDICTION</span>
-                <span class="button-arrow">â†—</span>
-              </button>
-
-              <span class="secure-note">
-                â—ˆ PROCESSED BY TRAINED ML PIPELINE
-              </span>
-            </div>
-
-            <div class="error-message" id="error-message" role="alert"></div>
-          </form>
-        </section>
-
-        <!-- RESULTS PANEL -->
-        <aside class="panel result-panel" id="results">
-
-          <div class="panel-heading result-panel-heading">
-            <div>
-              <div class="section-index">02 / MODEL OUTPUT</div>
-              <h2>Risk assessment</h2>
-              <p>Live prediction from the trained classifier.</p>
-            </div>
-
-            <span class="result-status" id="result-status">WAITING</span>
-          </div>
-
-          <!-- EMPTY STATE -->
-          <div class="empty-state" id="empty-state">
-            <div class="empty-graphic">
-              <span>âŒ</span>
-              <div class="empty-ring ring-one"></div>
-              <div class="empty-ring ring-two"></div>
-            </div>
-
-            <h3>Awaiting input data</h3>
-            <p>
-              Configure the patient parameters and run an analysis.
-              Your prediction will appear here.
-            </p>
-
-            <div class="empty-footer">
-              <span class="status-dot"></span>
-              MODEL READY
-            </div>
-          </div>
-
-          <!-- PREDICTION OUTPUT -->
-          <div class="prediction-output" id="prediction-output" hidden>
-
-            <<div class="risk-label" id="risk-label">NO-SHOW PROBABILITY</div>
-
-            <div class="risk-number">
-              <span id="risk-number">0</span><small>%</small>
-            </div>
-
-            <div class="meter-track">
-              <div class="meter-fill" id="risk-meter"></div>
-            </div>
-
-            <div class="meter-caption">
-              <span>0% / LOW</span>
-              <span>100% / HIGH</span>
-            </div>
-
-            <div class="prediction-decision" id="prediction-decision">
-              <span class="decision-icon" id="decision-icon">!</span>
-              <div>
-                <strong id="decision-title">Prediction result</strong>
-                <p id="decision-description"></p>
-              </div>
-            </div>
-
-            <div class="breakdown-heading">PROBABILITY DISTRIBUTION</div>
-
-            <div class="probability-breakdown">
-              <div class="breakdown-item">
-                <span class="breakdown-dot no-show-dot"></span>
-                <div>
-                  <small>No-show probability</small>
-                  <strong id="no-show-value">0%</strong>
-                </div>
-              </div>
-
-              <div class="breakdown-item">
-                <span class="breakdown-dot attend-dot"></span>
-                <div>
-                  <small>Attendance probability</small>
-                  <strong id="attendance-value">0%</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="result-meta">
-              <div>
-                <span>Lead time</span>
-                <strong id="lead-time">â€”</strong>
-              </div>
-              <div>
-                <span>Decision threshold</span>
-                <strong id="threshold-value">14%</strong>
-              </div>
-              <div>
-                <span>Classification model</span>
-                <strong>RANDOM FOREST</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="result-disclaimer">
-            <div class="disclaimer-heading">
-              <span>â“˜</span> MODEL INTERPRETATION
-            </div>
-            <p>
-              This prediction is a statistical estimate based on historical
-              appointment data. It is not a guarantee of patient behaviour
-              or a substitute for professional judgement.
-            </p>
-          </div>
-        </aside>
-      </section>
-
-      <!-- FOOTER -->
-      <footer class="page-footer">
-        <div class="footer-brand">
-          ATTENDLY<span class="brand-dot">.</span>
-          <span>APPOINTMENT INTELLIGENCE</span>
-        </div>
-
-        <div class="footer-right">
-          MACHINE LEARNING RESEARCH PROJECT
-          <span>Â·</span>
-          VERSION 1.0
-        </div>
-      </footer>
-
-    </main>
+<div class="mast">
+  <div class="bar">
+    <a class="logo" href="#" aria-label="Attendly home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><rect x="7" y="9" width="20" height="17" rx="4" fill="none" stroke="#0B3B3C" stroke-width="2.4"/><path d="M12 6v5M22 6v5" stroke="#0B3B3C" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 18l3.4 3.4 6-7" fill="none" stroke="#FF7A59" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Attendly
+    </a>
+    <div class="pill"><i class="dot" id="dot"></i><span id="status">Connecting to model…</span></div>
   </div>
+  <section class="hero">
+    <div>
+      <h1>Know who will miss their <em>appointment</em> before they do.</h1>
+      <p class="lede">A Random Forest trained on 110,000 clinic bookings scores every appointment, so reminders go to the patients who need them.</p>
+    </div>
+    <div class="stats" aria-label="Model performance on held-out test data">
+      <div><b id="s-recall">–</b><span>of no-shows caught</span></div>
+      <div><b id="s-pr">–</b><span>test PR-AUC (baseline 0.20)</span></div>
+      <div><b id="s-roc">–</b><span>test ROC-AUC</span></div>
+      <div><b id="s-thr">–</b><span>alert threshold</span></div>
+    </div>
+  </section>
+</div>
 
-  <script src="app.js"></script>
+<main>
+  <section class="card" aria-labelledby="t-form">
+    <h2 id="t-form">Score an appointment</h2>
+    <p class="sub">Enter the booking details. The model returns the chance the patient does not show.</p>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Patient</legend>
+        <div class="row">
+          <label class="f">Age<input type="number" name="age" min="0" max="120" value="35" required></label>
+          <div>
+            <span class="f" style="font-size:.88rem;font-weight:500;color:var(--ink-2)">Gender</span>
+            <div style="margin-top:6px"><div class="seg" role="radiogroup" aria-label="Gender">
+              <label><input type="radio" name="gender" value="F" checked><span>Female</span></label>
+              <label><input type="radio" name="gender" value="M"><span>Male</span></label>
+            </div></div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Health and support</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="hypertension"><span>Hypertension</span></label>
+          <label class="chip"><input type="checkbox" name="diabetes"><span>Diabetes</span></label>
+          <label class="chip"><input type="checkbox" name="alcoholism"><span>Alcoholism</span></label>
+          <label class="chip"><input type="checkbox" name="scholarship"><span>Welfare scholarship</span></label>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <label class="f">Handicap level<select name="handicap"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label class="f">Neighbourhood<select name="neighbourhood" id="hood"><option>JARDIM CAMBURI</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Booking</legend>
+        <div class="row">
+          <label class="f">Booked on<input type="date" name="scheduled_date" required></label>
+          <label class="f">Appointment on<input type="date" name="appointment_date" required></label>
+        </div>
+      </fieldset>
+      <button class="go" id="go" type="submit">Predict attendance</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <aside class="card" aria-live="polite">
+    <h2>No-show risk</h2>
+    <p class="sub" id="hint">Run a prediction to see the result.</p>
+    <svg class="gauge" viewBox="0 0 200 128" role="img" aria-label="Risk gauge">
+      <path class="track" d="M10 100A90 90 0 0 1 190 100" fill="none" stroke-width="16" stroke-linecap="round"/>
+      <path class="fill" id="fill" d="M10 100A90 90 0 0 1 190 100" pathLength="100" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <line class="tick" id="tick" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>
+      <text class="num" id="num" x="100" y="94" text-anchor="middle">–</text>
+      <text class="cap" x="100" y="116" text-anchor="middle">chance of missing</text>
+    </svg>
+    <div class="verdict"><h3 id="verdict">Waiting for input</h3><p id="advice"></p></div>
+    <div class="facts">
+      <div><b id="f-lead">–</b><span>days between booking and visit</span></div>
+      <div><b id="f-thr">–</b><span>risk level that triggers an alert</span></div>
+    </div>
+    <p class="note">Decision support, not a guarantee. Alerts are tuned to catch most no-shows, so many flagged patients will still attend.</p>
+  </aside>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const form = $("form");
+let THRESHOLD = 0.14;
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now = new Date(), later = new Date(now); later.setDate(later.getDate()+10);
+form.scheduled_date.value = iso(now);
+form.appointment_date.value = iso(later);
+
+function placeTick(t){
+  const a = Math.PI * (1 - t), cx = 100, cy = 100;
+  const tk = $("tick");
+  tk.setAttribute("x1", cx + 78*Math.cos(a)); tk.setAttribute("y1", cy - 78*Math.sin(a));
+  tk.setAttribute("x2", cx + 102*Math.cos(a)); tk.setAttribute("y2", cy - 102*Math.sin(a));
+  tk.setAttribute("visibility", "visible");
+}
+
+async function init(){
+  try{
+    const r = await fetch("/api/meta"); if(!r.ok) throw 0;
+    const m = await r.json();
+    THRESHOLD = m.threshold;
+    $("s-recall").textContent = Math.round(m.no_show_recall*100) + "%";
+    $("s-pr").textContent = m.test_pr_auc.toFixed(2);
+    $("s-roc").textContent = m.test_roc_auc.toFixed(2);
+    $("s-thr").textContent = Math.round(m.threshold*100) + "%";
+    $("f-thr").textContent = Math.round(m.threshold*100) + "%";
+    const sel = $("hood"); sel.innerHTML = "";
+    m.neighbourhoods.forEach(n => { const o = new Option(n, n); if(n==="JARDIM CAMBURI") o.selected = true; sel.add(o); });
+    placeTick(THRESHOLD);
+    $("dot").className = "dot on"; $("status").textContent = "Model online";
+  }catch(e){
+    $("dot").className = "dot off"; $("status").textContent = "Model offline. Start the API.";
+  }
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("err"); err.classList.remove("show");
+  const f = form.elements, btn = $("go");
+  const body = {
+    age: parseInt(f.age.value, 10),
+    gender: form.querySelector("[name=gender]:checked").value,
+    scholarship: +f.scholarship.checked, hypertension: +f.hypertension.checked,
+    diabetes: +f.diabetes.checked, alcoholism: +f.alcoholism.checked,
+    handicap: parseInt(f.handicap.value, 10), neighbourhood: f.neighbourhood.value,
+    scheduled_date: f.scheduled_date.value, appointment_date: f.appointment_date.value
+  };
+  if(Number.isNaN(body.age) || !body.scheduled_date || !body.appointment_date){
+    err.textContent = "Please fill in age and both dates."; err.classList.add("show"); return;
+  }
+  btn.disabled = true; btn.textContent = "Scoring…";
+  try{
+    const r = await fetch("/api/predict", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    const d = await r.json();
+    if(!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Check the values and try again.");
+    show(d);
+  }catch(ex){
+    err.textContent = ex.message || "Could not reach the model."; err.classList.add("show");
+  }finally{
+    btn.disabled = false; btn.textContent = "Predict attendance";
+  }
+});
+
+function show(d){
+  const p = d.no_show_probability, high = d.prediction === 1;
+  placeTick(d.threshold);
+  $("fill").classList.toggle("high", high);
+  $("fill").style.strokeDashoffset = 100 - p*100;
+  $("num").textContent = Math.round(p*100) + "%";
+  $("hint").textContent = "Latest prediction";
+  $("verdict").textContent = high ? "Likely to miss" : "Likely to attend";
+  $("advice").textContent = high
+    ? "Send a reminder, offer easy rescheduling, or consider a standby booking."
+    : "Risk is under the alert level. A standard reminder is enough.";
+  $("f-lead").textContent = d.lead_time_days;
+  $("f-thr").textContent = Math.round(d.threshold*100) + "%";
+}
+init();
+</script>
 </body>
 </html>
-
-
