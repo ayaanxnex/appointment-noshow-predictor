@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#091321">
   <meta name="description" content="Appointment No-Show Risk Intelligence powered by machine learning.">
-  <title>Attendly — Appointment Intelligence</title>
+  <title>Attendly â€” Appointment Intelligence</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#prediction-form" class="outline-button">＋ New analysis</a>
+          <a href="#prediction-form" class="outline-button">ï¼‹ New analysis</a>
           <div class="hero-model">
             <span class="status-dot"></span>
             <span id="api-detail">Connecting to model...</span>
@@ -80,7 +80,7 @@
       <div class="data-status">
         <span class="status-dot"></span>
         <span id="api-status">Checking prediction service...</span>
-        <span class="status-separator">·</span>
+        <span class="status-separator">Â·</span>
         <span>MODEL PIPELINE / RANDOM FOREST</span>
       </div>
 
@@ -89,7 +89,7 @@
         <article class="stat-card">
           <div class="stat-top">
             <span>01 / MODEL TYPE</span>
-            <span class="stat-symbol">◈</span>
+            <span class="stat-symbol">â—ˆ</span>
           </div>
           <div class="stat-value">Random Forest</div>
           <div class="stat-description">Trained classification pipeline</div>
@@ -98,7 +98,7 @@
         <article class="stat-card">
           <div class="stat-top">
             <span>02 / DECISION THRESHOLD</span>
-            <span class="stat-symbol">⌁</span>
+            <span class="stat-symbol">âŒ</span>
           </div>
           <div class="stat-value">36<span class="stat-unit">%</span></div>
           <div class="stat-description">Recall-focused classification</div>
@@ -107,16 +107,16 @@
         <article class="stat-card">
           <div class="stat-top">
             <span>03 / TEST PR-AUC</span>
-            <span class="stat-symbol">↗</span>
+            <span class="stat-symbol">â†—</span>
           </div>
-          <div class="stat-value">0.3601</div>
+          <div class="stat-value">0.3615</div>
           <div class="stat-description">Held-out test performance</div>
         </article>
 
         <article class="stat-card">
           <div class="stat-top">
             <span>04 / API STATUS</span>
-            <span class="stat-symbol">◎</span>
+            <span class="stat-symbol">â—Ž</span>
           </div>
           <div class="stat-value status-value" id="api-status-card">Operational</div>
           <div class="stat-description" id="api-card-detail">Prediction service</div>
@@ -172,7 +172,7 @@
                 <label class="field">
                   <span>Handicap level</span>
                   <select name="handicap">
-                    <option value="0">0 — None</option>
+                    <option value="0">0 â€” None</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -259,11 +259,11 @@
             <div class="form-actions">
               <button class="primary-button" id="predict-button" type="submit">
                 <span>RUN PREDICTION</span>
-                <span class="button-arrow">↗</span>
+                <span class="button-arrow">â†—</span>
               </button>
 
               <span class="secure-note">
-                ◈ PROCESSED BY TRAINED ML PIPELINE
+                â—ˆ PROCESSED BY TRAINED ML PIPELINE
               </span>
             </div>
 
@@ -287,7 +287,7 @@
           <!-- EMPTY STATE -->
           <div class="empty-state" id="empty-state">
             <div class="empty-graphic">
-              <span>⌁</span>
+              <span>âŒ</span>
               <div class="empty-ring ring-one"></div>
               <div class="empty-ring ring-two"></div>
             </div>
@@ -353,11 +353,11 @@
             <div class="result-meta">
               <div>
                 <span>Lead time</span>
-                <strong id="lead-time">—</strong>
+                <strong id="lead-time">â€”</strong>
               </div>
               <div>
                 <span>Decision threshold</span>
-                <strong id="threshold-value">36%</strong>
+                <strong id="threshold-value">14%</strong>
               </div>
               <div>
                 <span>Classification model</span>
@@ -368,7 +368,7 @@
 
           <div class="result-disclaimer">
             <div class="disclaimer-heading">
-              <span>ⓘ</span> MODEL INTERPRETATION
+              <span>â“˜</span> MODEL INTERPRETATION
             </div>
             <p>
               This prediction is a statistical estimate based on historical
@@ -388,7 +388,7 @@
 
         <div class="footer-right">
           MACHINE LEARNING RESEARCH PROJECT
-          <span>·</span>
+          <span>Â·</span>
           VERSION 1.0
         </div>
       </footer>
@@ -399,3 +399,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+
