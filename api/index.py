@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "random_forest_cv.joblib"
 PUBLIC_DIR = ROOT_DIR / "public"
-THRESHOLD = 0.36
+THRESHOLD = 0.14
 app = FastAPI(
     title="Appointment No-Show Predictor API",
     description="Predicts the likelihood of a patient missing an appointment.",

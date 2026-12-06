@@ -321,6 +321,6 @@ form.addEventListener("submit", async (event) => {
   } finally {
     button.disabled = false;
     button.innerHTML =
-      "<span>Generate prediction</span><span>→</span>";
+      "<span>RUN PREDICTION</span><span class=\"button-arrow\">↗</span>";
   }
 });
