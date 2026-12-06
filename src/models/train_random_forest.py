@@ -110,7 +110,7 @@ def train_random_forest():
     search = RandomizedSearchCV(
         estimator=pipeline,
         param_distributions=param_distributions,
-        n_iter=4,
+        n_iter=8,
         scoring="average_precision",
         cv=cv,
         refit=True,

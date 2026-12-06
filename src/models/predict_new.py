@@ -26,7 +26,7 @@ new_appointment = pd.DataFrame([{
 }])
 
 probability = model.predict_proba(new_appointment)[0][1]
-prediction = int(probability >= 0.36)
+prediction = int(probability >= 0.14)
 
 print("\n========== NEW APPOINTMENT PREDICTION ==========")
 print(f"No-show probability: {probability:.2%}")
