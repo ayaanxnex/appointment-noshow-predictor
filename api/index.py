@@ -11,8 +11,8 @@ from pydantic import BaseModel, Field
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT_DIR / "models" / "random_forest_cv.joblib"
+PUBLIC_DIR = ROOT_DIR / "public"
 THRESHOLD = 0.36
-
 app = FastAPI(
     title="Appointment No-Show Predictor API",
     description="Predicts the likelihood of a patient missing an appointment.",
@@ -48,9 +48,10 @@ class AppointmentInput(BaseModel):
     appointment_date: date
 
 
-@app.get("/")
-def home():
-    return FileResponse(ROOT_DIR / "public" / "index.html")
+if PUBLIC_DIR.exists():
+    @app.get("/")
+    def home():
+        return FileResponse(PUBLIC_DIR / "index.html")
 
 
 @app.get("/api/health")
@@ -114,8 +115,9 @@ def predict(data: AppointmentInput):
         "threshold": THRESHOLD,
         "lead_time_days": lead_time,
     }
-app.mount(
-    "/",
-    StaticFiles(directory=ROOT_DIR / "public", html=True),
-    name="frontend"
-)
+if PUBLIC_DIR.exists():
+    app.mount(
+        "/",
+        StaticFiles(directory=PUBLIC_DIR, html=True),
+        name="frontend"
+    )
