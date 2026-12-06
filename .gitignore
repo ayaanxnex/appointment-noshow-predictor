@@ -19,6 +19,7 @@ data/processed/*
 
 # Trained models
 models/*.joblib
+!models/random_forest_cv.joblib
 
 # Jupyter
 .ipynb_checkpoints/
