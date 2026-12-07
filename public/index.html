@@ -3,374 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B3B3C">
-<title>Attendly: no-show risk for every appointment</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B3B3C'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23FF7A59' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#5B2BFF">
+<title>Attendly: predict no-shows, fill every slot</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235B2BFF'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0B3B3C; --ink-2:#2F5B5C; --paper:#F2F5F3; --card:#FFFFFF; --line:#D5DEDA;
-  --attend:#12A38B;--mast:#0B3B3C;--sun:#FFC93C;--sky:#5B7CFF; --risk:#FF7A59; --risk-deep:#C8431F; --mint:#DDF1EB;
-  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
+:root{--ink:#17113A;--mut:#6B6791;--bg:#F5F2FF;--card:#fff;--line:#E4DFF7;--v:#5B2BFF;--p:#FF3D81;--o:#FF9A3D;--c:#18C6E6;--g:#12B886;
+--grad:linear-gradient(120deg,#5B2BFF,#C026D3 55%,#FF5A5F);--d:"Unbounded","Trebuchet MS",system-ui,sans-serif;--b:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--risk);outline-offset:2px;border-radius:6px}
-
-/* masthead */
-.mast{background:radial-gradient(900px 420px at 88% -10%,rgba(91,124,255,.45),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(255,122,89,.35),transparent 60%),var(--mast);color:#fff;padding:0 clamp(18px,5vw,64px)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em}
-.logo svg{width:34px;height:34px}
-.pill{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#BFE0D8}
-.dot{width:9px;height:9px;border-radius:50%;background:#7C8F8B}
-.dot.on{background:#3EE0C0;box-shadow:0 0 0 4px rgba(62,224,192,.2)}
-.dot.off{background:var(--risk)}
-.hero{padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,64px);display:grid;gap:34px;grid-template-columns:1.25fr .75fr;align-items:end}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:.98;letter-spacing:-.035em;max-width:13ch}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--risk));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:#BFE0D8;font-size:1.08rem;max-width:44ch;margin-top:20px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);border-radius:16px;overflow:hidden}
-.stats div{background:rgba(7,40,41,.86);padding:16px 18px}
-.stats b{display:block;color:var(--sun);font-family:var(--display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
-.stats span{font-size:.82rem;color:#9FC9BF}
-
-/* workspace */
-main{padding:clamp(22px,4vw,48px) clamp(18px,5vw,64px) 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;max-width:1280px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
-h2{font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em;font-weight:700}
-.sub{color:var(--ink-2);font-size:.95rem;margin:4px 0 22px}
-fieldset{border:0;padding:0;margin:0 0 22px}
-legend{font-weight:600;font-size:.92rem;margin-bottom:10px;padding:0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label.f{display:block;font-size:.88rem;font-weight:500;color:var(--ink-2)}
-input[type=number],input[type=date],select{width:100%;margin-top:6px;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;min-height:46px}
-input:hover,select:hover{border-color:#9DB5AE}
-.seg{display:inline-flex;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:3px}
-.seg label{cursor:pointer}
-.seg input{position:absolute;opacity:0}
-.seg span{display:block;padding:9px 22px;border-radius:9px;font-weight:600;font-size:.92rem}
-.seg input:checked+span{background:var(--attend);color:#fff}
-.seg input:focus-visible+span{outline:3px solid var(--risk)}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{cursor:pointer}
-.chip input{position:absolute;opacity:0}
-.chip span{display:block;padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;font-size:.92rem;font-weight:500;background:var(--card);transition:background .15s,border-color .15s}
-.chip input:checked+span{background:var(--mint);border-color:var(--attend);color:var(--ink);font-weight:600}
-.chip input:focus-visible+span{outline:3px solid var(--risk)}
-button.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--risk);color:#2A0F07;font:700 1.05rem var(--display);cursor:pointer;transition:transform .12s,background .15s}
-button.go:hover{background:#FF8D70}
-button.go:active{transform:scale(.99)}
-button.go[disabled]{opacity:.6;cursor:wait}
-.err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFE9E2;color:var(--risk-deep);font-weight:500;font-size:.93rem}
-.err.show{display:block}
-
-/* result */
-aside{position:sticky;top:20px;align-self:start}
-.gauge{width:100%;max-width:380px;margin:6px auto 0;display:block}
-.track{stroke:var(--line)}
-.fill{stroke:url(#grad);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
-.num{font:800 46px var(--display);fill:var(--ink);letter-spacing:-.03em}
-.cap{font:500 12px var(--body);fill:var(--ink-2)}
-.tick{stroke:var(--ink);stroke-width:2.5}
-.verdict{margin-top:6px;text-align:center}
-.verdict h3{font-family:var(--display);font-size:1.45rem;letter-spacing:-.02em}
-.verdict p{color:var(--ink-2);margin:6px auto 0;max-width:36ch;font-size:.97rem}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.facts div{background:var(--paper);border-radius:14px;padding:13px 15px}
-.facts b{display:block;font-family:var(--display);font-size:1.25rem}
-.facts span{font-size:.82rem;color:var(--ink-2)}
-.note{margin-top:16px;font-size:.8rem;color:var(--ink-2)}
-.card{box-shadow:0 18px 40px -30px rgba(11,59,60,.45)}
-aside.card{background:linear-gradient(90deg,var(--attend),var(--sun),var(--risk)) top/100% 5px no-repeat,var(--card)}
-[data-theme=dark]{color-scheme:dark;--paper:#071A1B;--card:#0F2A2B;--line:#244647;--ink:#E7F4F0;--ink-2:#9FC3BC;--mint:#14423C;--mast:#051415}
-.theme{background:rgba(255,255,255,.12);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
-.theme:hover{background:rgba(255,255,255,.22)}
-.presets{margin:-8px 0 22px}.presets b{font-size:.8rem;color:var(--ink-2);align-self:center;margin-right:2px}
-.presets button{font:500 .85rem var(--body);color:var(--ink);background:var(--card);border:1.5px dashed var(--sky);border-radius:99px;padding:7px 14px;cursor:pointer}
-.presets button:hover{background:var(--sky);color:#fff;border-style:solid}
-.tier{display:inline-block;font:500 .75rem "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:99px;margin-bottom:8px}
-.tier.low{background:var(--mint);color:var(--attend)}.tier.mid{background:var(--sun);color:#3A2A00}.tier.high{background:var(--risk);color:#2A0F07}
-.wi{font:700 1rem var(--display);margin:24px 0 10px}
-.bar-row{display:grid;grid-template-columns:38px 1fr 44px;gap:10px;align-items:center;font:500 .82rem "DM Mono",monospace;margin-bottom:7px}
-.bar-row i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--risk));transition:width .6s}
-.bar-row.best i{background:var(--attend)}
-.hist{grid-column:1/-1}
-.hh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.hh button{font:600 .85rem var(--body);background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;margin-left:6px}
-.hist table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
-.hist th{text-align:left;color:var(--ink-2);font-weight:500;font-size:.8rem;padding:6px 8px}
-.hist td{padding:10px 8px;border-top:1px solid var(--line);font-family:"DM Mono",monospace}
-.hist td.fl{font-family:var(--body);font-weight:600}.hist .y{color:var(--risk-deep)}.hist .n{color:var(--attend)}
-.empty{color:var(--ink-2);margin-top:12px}
-@media(max-width:900px){.hero,main{grid-template-columns:1fr}aside{position:static}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+body{font-family:var(--b);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px;border-radius:8px}
+.hero{background:var(--grad);color:#fff;padding:0 clamp(16px,5vw,64px) 90px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+.hero:before{width:420px;height:420px;right:-90px;top:-140px;background:radial-gradient(circle,rgba(255,154,61,.75),transparent 68%)}
+.hero:after{width:380px;height:380px;left:30%;bottom:-220px;background:radial-gradient(circle,rgba(24,198,230,.6),transparent 68%)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:72px;position:relative;z-index:1;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.3rem var(--d);letter-spacing:-.03em}
+.logo svg{width:36px;height:36px}
+.live{font-size:.82rem;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:99px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ccc}.dot.on{background:#5CFFB1;box-shadow:0 0 0 4px rgba(92,255,177,.3)}.dot.off{background:#FFD166}
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end;padding-top:clamp(20px,4vw,44px);position:relative;z-index:1}
+h1{font:800 clamp(2rem,5.2vw,3.9rem)/1.02 var(--d);letter-spacing:-.045em}
+h1 span{color:#FFE066}
+.lede{max-width:46ch;margin-top:16px;color:#F1E9FF;font-size:1.05rem}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis div{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:14px 16px}
+.kpis b{display:block;font:700 1.7rem var(--d);letter-spacing:-.03em}.kpis span{font-size:.78rem;color:#F1E9FF}
+.tabs{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:99px;width:max-content;max-width:calc(100% - 32px);margin:-28px auto 0;position:relative;z-index:2;box-shadow:0 14px 34px -14px rgba(91,43,255,.5);overflow-x:auto}
+.tabs button{font:600 .92rem var(--b);border:0;background:none;color:var(--mut);padding:11px 22px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--grad);color:#fff}
+main{max-width:1180px;margin:26px auto 60px;padding:0 clamp(16px,4vw,32px)}
+.panel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 22px 40px -32px rgba(91,43,255,.6)}
+h2{font:700 1.2rem var(--d);letter-spacing:-.03em;margin-bottom:4px}
+.sub,.muted{color:var(--mut);font-size:.92rem}.sub{margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+label.f{font-size:.84rem;font-weight:600;color:var(--mut);display:block}
+input[type=number],input[type=date],select{width:100%;margin-top:6px;font:500 1rem var(--b);color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px}
+input:hover,select:hover{border-color:var(--line)}input:focus,select:focus{border-color:var(--v);outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.chip{cursor:pointer}.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:9px 15px;border-radius:99px;background:var(--bg);font-weight:600;font-size:.88rem;border:2px solid transparent}
+.chip input:checked+span{background:var(--grad);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--o)}
+.btn{border:0;cursor:pointer;font:700 1rem var(--d);color:#fff;background:var(--grad);border-radius:16px;padding:15px 22px;width:100%;box-shadow:0 14px 26px -14px #C026D3;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn[disabled]{opacity:.6;cursor:wait}
+.btn.alt{background:var(--bg);color:var(--v);box-shadow:none;width:auto;font:700 .88rem var(--b);padding:11px 18px}
+.err{display:none;margin-top:12px;padding:11px 14px;border-radius:12px;background:#FFE3EC;color:#B0124B;font-weight:600;font-size:.9rem}.err.show{display:block}
+.gauge{display:block;width:100%;max-width:340px;margin:0 auto}
+.tr{stroke:var(--bg)}.fl{stroke:url(#gr);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.big{font:800 44px var(--d);fill:var(--ink);letter-spacing:-.04em}.cap{font:500 11px var(--b);fill:var(--mut)}.tk{stroke:var(--ink);stroke-width:2.5}
+.verd{text-align:center;margin-top:2px}.verd h3{font:700 1.3rem var(--d);letter-spacing:-.03em}.verd p{color:var(--mut);font-size:.92rem;max-width:34ch;margin:4px auto 0}
+.tier{display:inline-block;font:700 .72rem var(--b);letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:8px}
+.tier.low{background:#D3F9EA;color:#0A7A57}.tier.mid{background:#FFEBC7;color:#8A4B00}.tier.high{background:#FFD9E6;color:#B0124B}
+h4{font:700 .95rem var(--d);letter-spacing:-.02em;margin:22px 0 10px}
+.why{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:.86rem;font-weight:600;margin-bottom:8px}
+.why i{display:block;height:11px;border-radius:99px}.up i{background:linear-gradient(90deg,var(--o),var(--p))}.dn i{background:linear-gradient(90deg,var(--c),var(--g))}
+.why em{font:700 .85rem var(--b);font-style:normal;text-align:right}.up em{color:#C21E5C}.dn em{color:#0A8E6B}
+.note{font-size:.76rem;color:var(--mut);margin-top:10px}
+.drop{border:2.5px dashed #B9A7FF;border-radius:20px;padding:26px;text-align:center;background:var(--bg);cursor:pointer;display:block}
+.drop:hover{border-color:var(--v)}.drop input{display:none}.drop b{font:700 1.05rem var(--d);display:block;margin-bottom:4px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.sum div{background:var(--bg);border-radius:16px;padding:14px}.sum b{font:800 1.6rem var(--d);letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}.sum span{font-size:.8rem;color:var(--mut)}
+.hist{display:flex;align-items:flex-end;gap:5px;height:110px;margin:8px 0 4px}.hist div{flex:1;border-radius:7px 7px 0 0;background:linear-gradient(0deg,var(--v),var(--p));min-height:3px}
+.axis{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut)}
+.tw{overflow-x:auto;margin-top:16px}table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-size:.76rem;color:var(--mut);padding:6px 8px}td{padding:9px 8px;border-top:1px solid var(--line);white-space:nowrap}
+.y{color:#C21E5C;font-weight:700}.n{color:#0A8E6B;font-weight:700}
+.mrow{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.88rem;font-weight:600;margin-bottom:11px}
+.mrow div{background:var(--bg);border-radius:99px;height:14px;overflow:hidden}.mrow i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;font-weight:600;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.top,.grid{grid-template-columns:1fr}.mrow{grid-template-columns:110px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="mast">
-  <div class="bar">
-    <a class="logo" href="#" aria-label="Attendly home">
-      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><rect x="7" y="9" width="20" height="17" rx="4" fill="none" stroke="#0B3B3C" stroke-width="2.4"/><path d="M12 6v5M22 6v5" stroke="#0B3B3C" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 18l3.4 3.4 6-7" fill="none" stroke="#FF7A59" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Attendly
-    </a>
-    <div style="display:flex;gap:14px;align-items:center"><button class="theme" id="theme" aria-label="Toggle dark mode" type="button">◐</button><div class="pill"><i class="dot" id="dot"></i><span id="status">Connecting to model…</span></div></div>
+<header class="hero">
+  <div class="nav">
+    <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#fff"/><rect x="7" y="9" width="22" height="19" rx="5" fill="none" stroke="#5B2BFF" stroke-width="2.6"/><path d="M13 6v5M23 6v5" stroke="#5B2BFF" stroke-width="2.6" stroke-linecap="round"/><path d="M13 19l4 4 7-8" fill="none" stroke="#FF3D81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Attendly</div>
+    <div class="live"><i class="dot" id="dot"></i><span id="status">Connecting…</span></div>
   </div>
-  <section class="hero">
-    <div>
-      <h1>Know who will miss their <em>appointment</em> before they do.</h1>
-      <p class="lede">A Random Forest trained on 110,000 clinic bookings scores every appointment, so reminders go to the patients who need them.</p>
+  <div class="top">
+    <div><h1>Predict no-shows. <span>Fill every slot.</span></h1><p class="lede">Machine learning trained on 110,000 clinic bookings tells you who is likely to miss, and why.</p></div>
+    <div class="kpis" aria-label="Model performance on unseen test data">
+      <div><b id="k-rec">–</b><span>of no-shows caught</span></div><div><b id="k-pr">–</b><span>PR-AUC (baseline 0.20)</span></div>
+      <div><b id="k-roc">–</b><span>ROC-AUC</span></div><div><b id="k-thr">–</b><span>alert threshold</span></div>
     </div>
-    <div class="stats" aria-label="Model performance on held-out test data">
-      <div><b id="s-recall">–</b><span>of no-shows caught</span></div>
-      <div><b id="s-pr">–</b><span>test PR-AUC (baseline 0.20)</span></div>
-      <div><b id="s-roc">–</b><span>test ROC-AUC</span></div>
-      <div><b id="s-thr">–</b><span>alert threshold</span></div>
-    </div>
-  </section>
+  </div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="predict">Predict</button>
+  <button role="tab" aria-selected="false" data-t="batch">Batch CSV</button>
+  <button role="tab" aria-selected="false" data-t="insights">Insights</button>
 </div>
 
 <main>
-  <section class="card" aria-labelledby="t-form">
-    <h2 id="t-form">Score an appointment</h2>
-    <p class="sub">Enter the booking details. The model returns the chance the patient does not show.</p>
-    <div class="chips presets" id="presets"><b>Try a scenario</b>
-      <button type="button" data-p="0">Teen, booked far ahead</button><button type="button" data-p="1">Older, chronic conditions</button><button type="button" data-p="2">Same-day booking</button><button type="button" data-p="3">Scholarship, long wait</button></div>
+<section class="panel" id="p-predict"><div class="grid">
+  <div class="card"><h2>Score an appointment</h2><p class="sub">Enter the booking details to get the chance of a no-show.</p>
     <form id="form" novalidate>
-      <fieldset>
-        <legend>Patient</legend>
-        <div class="row">
-          <label class="f">Age<input type="number" name="age" min="0" max="120" value="35" required></label>
-          <div>
-            <span class="f" style="font-size:.88rem;font-weight:500;color:var(--ink-2)">Gender</span>
-            <div style="margin-top:6px"><div class="seg" role="radiogroup" aria-label="Gender">
-              <label><input type="radio" name="gender" value="F" checked><span>Female</span></label>
-              <label><input type="radio" name="gender" value="M"><span>Male</span></label>
-            </div></div>
-          </div>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Health and support</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="hypertension"><span>Hypertension</span></label>
-          <label class="chip"><input type="checkbox" name="diabetes"><span>Diabetes</span></label>
-          <label class="chip"><input type="checkbox" name="alcoholism"><span>Alcoholism</span></label>
-          <label class="chip"><input type="checkbox" name="scholarship"><span>Welfare scholarship</span></label>
-        </div>
-        <div class="row" style="margin-top:14px">
-          <label class="f">Handicap level<select name="handicap"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-          <label class="f">Neighbourhood<select name="neighbourhood" id="hood"><option>JARDIM CAMBURI</option></select></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Booking</legend>
-        <div class="row">
-          <label class="f">Booked on<input type="date" name="scheduled_date" required></label>
-          <label class="f">Appointment on<input type="date" name="appointment_date" required></label>
-        </div>
-      </fieldset>
-      <button class="go" id="go" type="submit">Predict attendance</button>
-      <div class="err" id="err" role="alert"></div>
+      <div class="row">
+        <label class="f">Age<input type="number" name="age" min="0" max="120" value="35"></label>
+        <label class="f">Gender<select name="gender"><option value="F">Female</option><option value="M">Male</option></select></label>
+      </div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="hypertension"><span>Hypertension</span></label>
+        <label class="chip"><input type="checkbox" name="diabetes"><span>Diabetes</span></label>
+        <label class="chip"><input type="checkbox" name="alcoholism"><span>Alcoholism</span></label>
+        <label class="chip"><input type="checkbox" name="scholarship"><span>Welfare scholarship</span></label>
+      </div>
+      <div class="row">
+        <label class="f">Handicap level<select name="handicap"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <label class="f">Neighbourhood<select name="neighbourhood" id="hood"><option>JARDIM CAMBURI</option></select></label>
+      </div>
+      <div class="row">
+        <label class="f">Booked on<input type="date" name="scheduled_date"></label>
+        <label class="f">Appointment on<input type="date" name="appointment_date"></label>
+      </div>
+      <button class="btn" id="go" type="submit">Predict attendance</button><div class="err" id="err" role="alert"></div>
     </form>
-  </section>
-
-  <aside class="card" aria-live="polite">
-    <h2>No-show risk</h2>
-    <p class="sub" id="hint">Run a prediction to see the result.</p>
-    <svg class="gauge" viewBox="0 0 200 128" role="img" aria-label="Risk gauge">
-      <defs><linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#12A38B"/><stop offset=".45" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF5A3C"/></linearGradient></defs>
-      <path class="track" d="M10 100A90 90 0 0 1 190 100" fill="none" stroke-width="16" stroke-linecap="round"/>
-      <path class="fill" id="fill" d="M10 100A90 90 0 0 1 190 100" pathLength="100" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
-      <line class="tick" id="tick" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>
-      <text class="num" id="num" x="100" y="94" text-anchor="middle">–</text>
-      <text class="cap" x="100" y="116" text-anchor="middle">chance of missing</text>
+  </div>
+  <aside class="card" aria-live="polite"><h2>No-show risk</h2><p class="sub" id="hint">Run a prediction to see the result.</p>
+    <svg class="gauge" viewBox="0 0 200 124" role="img" aria-label="Risk gauge">
+      <defs><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#18C6E6"/><stop offset=".45" stop-color="#5B2BFF"/><stop offset="1" stop-color="#FF3D81"/></linearGradient></defs>
+      <path class="tr" d="M10 100A90 90 0 0 1 190 100" fill="none" stroke-width="17" stroke-linecap="round"/>
+      <path class="fl" id="fill" d="M10 100A90 90 0 0 1 190 100" pathLength="100" fill="none" stroke-width="17" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <line class="tk" id="tick" visibility="hidden"/>
+      <text class="big" id="num" x="100" y="92" text-anchor="middle">–</text><text class="cap" x="100" y="114" text-anchor="middle">chance of missing</text>
     </svg>
-    <div class="verdict"><span class="tier" id="tier" hidden></span><h3 id="verdict">Waiting for input</h3><p id="advice"></p></div>
-    <div class="facts">
-      <div><b id="f-lead">–</b><span>days between booking and visit</span></div>
-      <div><b id="f-thr">–</b><span>risk level that triggers an alert</span></div>
-    </div>
-    <h4 class="wi">What if the visit were sooner?</h4>
-    <div id="wi"><p class="empty">Same patient, different waiting times. Appears after a prediction.</p></div>
-    <p class="note" id="wi-note"></p>
-    <p class="note">Decision support, not a guarantee. Alerts are tuned to catch most no-shows, so many flagged patients will still attend.</p>
+    <div class="verd"><span class="tier" id="tier" hidden></span><h3 id="verdict">Waiting for input</h3><p id="advice"></p></div>
+    <h4>Why this score?</h4><div id="why"><p class="muted">The biggest drivers of the risk appear here after a prediction.</p></div>
+    <p class="note">Each driver is estimated by changing one factor at a time and re-scoring. Decision support, not a guarantee.</p>
   </aside>
-<section class="card hist" aria-labelledby="t-h">
-    <div class="hh"><div><h2 id="t-h">Recent predictions</h2><p class="sub" style="margin-bottom:0">Saved in this browser only.</p></div>
-    <div><button id="csv" type="button">Export CSV</button><button id="clr" type="button">Clear</button></div></div>
-    <div id="hist"></div>
-  </section>
+</div></section>
+
+<section class="panel" id="p-batch" hidden><div class="card">
+  <h2>Score many patients at once</h2><p class="sub">Upload a CSV with the columns age, gender, scholarship, hypertension, diabetes, alcoholism, handicap, neighbourhood, scheduled_date, appointment_date (up to 300 rows).</p>
+  <label class="drop"><b>Click to choose a CSV file</b><span class="muted" id="fname">Dates as YYYY-MM-DD, flags as 0/1, gender as F/M</span><input type="file" id="file" accept=".csv,text/csv"></label>
+  <p style="margin-top:12px"><button class="btn alt" id="tpl" type="button">Download template</button></p>
+  <div class="err" id="berr" role="alert"></div>
+  <div id="bout" hidden>
+    <div class="sum"><div><b id="b-n">0</b><span>patients scored</span></div><div><b id="b-f">0</b><span>flagged likely to miss</span></div><div><b id="b-a">0%</b><span>average risk</span></div></div>
+    <h4 style="margin-top:0">Risk distribution</h4><div class="hist" id="bh"></div><div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+    <p style="margin-top:16px"><button class="btn alt" id="bdl" type="button">Download results CSV</button></p>
+    <div class="tw"><table><thead><tr><th>#</th><th>Age</th><th>Neighbourhood</th><th>Lead</th><th>Risk</th><th>Result</th></tr></thead><tbody id="bt"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="panel" id="p-insights" hidden><div class="grid">
+  <div class="card"><h2>Model quality</h2><p class="sub">Measured once on 22,105 unseen test appointments.</p><div id="metrics"></div>
+    <p class="note">Accuracy is low on purpose: missing a no-show is costed 5 times worse than a false alarm, so the model flags generously. PR-AUC is the fair score here, and 0.20 is what guessing gets.</p></div>
+  <div class="card"><h2>Risk grows with waiting time</h2><p class="sub">Predicted no-show chance for three typical patients, by days between booking and visit.</p>
+    <div id="chart"><p class="muted">Loading chart…</p></div><div class="legend"><span><i style="background:#18C6E6"></i>Age 20</span><span><i style="background:#5B2BFF"></i>Age 45</span><span><i style="background:#FF3D81"></i>Age 70</span></div></div>
+</div></section>
 </main>
 
 <script>
-const $ = id => document.getElementById(id);
-const form = $("form");
-let THRESHOLD = 0.14;
+const $=id=>document.getElementById(id),pct=x=>Math.round(x*100);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addDays=(s,n)=>{const d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const lead=b=>Math.round((new Date(b.appointment_date)-new Date(b.scheduled_date))/864e5);
+async function api(b){const r=await fetch("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Invalid input");return d}
+async function pool(items,fn,n=6){const out=[];let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length){const k=i++;try{out[k]=await fn(items[k],k)}catch(e){out[k]={error:e.message}}}}));return out}
+const form=$("form");let THR=.14,META=null,loaded=false;
+form.scheduled_date.value=iso(new Date());form.appointment_date.value=addDays(iso(new Date()),10);
 
-const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const now = new Date(), later = new Date(now); later.setDate(later.getDate()+10);
-form.scheduled_date.value = iso(now);
-form.appointment_date.value = iso(later);
+/* tabs */
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+t);
+  if(t==="insights")insights()});
 
-function placeTick(t){
-  const a = Math.PI * (1 - t), cx = 100, cy = 100;
-  const tk = $("tick");
-  tk.setAttribute("x1", cx + 78*Math.cos(a)); tk.setAttribute("y1", cy - 78*Math.sin(a));
-  tk.setAttribute("x2", cx + 102*Math.cos(a)); tk.setAttribute("y2", cy - 102*Math.sin(a));
-  tk.setAttribute("visibility", "visible");
-}
+function tick(t){const a=Math.PI*(1-t),k=$("tick");k.setAttribute("x1",100+78*Math.cos(a));k.setAttribute("y1",100-78*Math.sin(a));k.setAttribute("x2",100+103*Math.cos(a));k.setAttribute("y2",100-103*Math.sin(a));k.setAttribute("visibility","visible")}
+async function init(){try{const m=await (await fetch("/api/meta")).json();META=m;THR=m.threshold;
+  $("k-rec").textContent=pct(m.no_show_recall)+"%";$("k-pr").textContent=m.test_pr_auc.toFixed(2);$("k-roc").textContent=m.test_roc_auc.toFixed(2);$("k-thr").textContent=pct(THR)+"%";
+  const s=$("hood");s.innerHTML="";m.neighbourhoods.forEach(n=>{const o=new Option(n,n);if(n==="JARDIM CAMBURI")o.selected=true;s.add(o)});
+  tick(THR);$("dot").className="dot on";$("status").textContent="Model online"}catch(e){$("dot").className="dot off";$("status").textContent="Model offline: start the API"}}
 
-async function init(){
-  try{
-    const r = await fetch("/api/meta"); if(!r.ok) throw 0;
-    const m = await r.json();
-    THRESHOLD = m.threshold;
-    $("s-recall").textContent = Math.round(m.no_show_recall*100) + "%";
-    $("s-pr").textContent = m.test_pr_auc.toFixed(2);
-    $("s-roc").textContent = m.test_roc_auc.toFixed(2);
-    $("s-thr").textContent = Math.round(m.threshold*100) + "%";
-    $("f-thr").textContent = Math.round(m.threshold*100) + "%";
-    const sel = $("hood"); sel.innerHTML = "";
-    m.neighbourhoods.forEach(n => { const o = new Option(n, n); if(n==="JARDIM CAMBURI") o.selected = true; sel.add(o); });
-    placeTick(THRESHOLD);
-    $("dot").className = "dot on"; $("status").textContent = "Model online";
-  }catch(e){
-    $("dot").className = "dot off"; $("status").textContent = "Model offline. Start the API.";
-  }
-}
+/* predict */
+function read(){const f=form.elements;return{age:parseInt(f.age.value,10),gender:f.gender.value,scholarship:+f.scholarship.checked,hypertension:+f.hypertension.checked,diabetes:+f.diabetes.checked,alcoholism:+f.alcoholism.checked,handicap:parseInt(f.handicap.value,10),neighbourhood:f.neighbourhood.value,scheduled_date:f.scheduled_date.value,appointment_date:f.appointment_date.value}}
+form.addEventListener("submit",async e=>{e.preventDefault();const er=$("err");er.classList.remove("show");const b=read();
+  if(Number.isNaN(b.age)||!b.scheduled_date||!b.appointment_date){er.textContent="Please fill in age and both dates.";er.classList.add("show");return}
+  const btn=$("go");btn.disabled=true;btn.textContent="Scoring…";
+  try{show(await api(b),b)}catch(x){er.textContent=x.message;er.classList.add("show")}finally{btn.disabled=false;btn.textContent="Predict attendance"}});
+function show(d,b){const p=d.no_show_probability,hi=d.prediction===1;tick(d.threshold);
+  $("fill").style.strokeDashoffset=100-p*100;$("num").textContent=pct(p)+"%";$("hint").textContent="Latest prediction";
+  $("verdict").textContent=hi?"Likely to miss":"Likely to attend";
+  $("advice").textContent=hi?"Send a reminder, offer easy rescheduling, or keep a standby patient ready.":"Below the alert level. A standard reminder is enough.";
+  const t=$("tier"),L=p<d.threshold?["low","Low risk"]:p<.3?["mid","Elevated"]:["high","High risk"];t.hidden=false;t.className="tier "+L[0];t.textContent=L[1];explain(b,p)}
+async function explain(b,p){const box=$("why");box.innerHTML='<p class="muted">Analysing…</p>';const alts=[],n=lead(b);
+  if(n>0)alts.push([`Waiting ${n} days (vs same day)`,{...b,appointment_date:b.scheduled_date}]);
+  if(Math.abs(b.age-38)>=5)alts.push([`Age ${b.age} (vs typical 38)`,{...b,age:38}]);
+  [["hypertension","Hypertension"],["diabetes","Diabetes"],["alcoholism","Alcoholism"],["scholarship","Welfare scholarship"]].forEach(([k,l])=>{if(b[k])alts.push([l,{...b,[k]:0}])});
+  if(b.handicap>0)alts.push(["Handicap level "+b.handicap,{...b,handicap:0}]);
+  if(!alts.length){box.innerHTML='<p class="muted">Nothing unusual about this patient. Risk sits near the clinic average.</p>';return}
+  const res=await pool(alts,a=>api(a[1]));
+  const rows=alts.map((a,i)=>[a[0],res[i].error?null:p-res[i].no_show_probability]).filter(r=>r[1]!==null).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+  const mx=Math.max(...rows.map(r=>Math.abs(r[1])),.01);box.innerHTML="";
+  rows.forEach(([l,v])=>{const r=document.createElement("div");r.className="why "+(v>=0?"up":"dn");
+    const a=document.createElement("span");a.textContent=l;const w=document.createElement("div"),i=document.createElement("i");i.style.width=Math.max(5,Math.abs(v)/mx*100)+"%";w.append(i);
+    const m=document.createElement("em");m.textContent=(v>=0?"+":"−")+Math.abs(Math.round(v*100))+" pts";r.append(a,w,m);box.append(r)})}
 
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const err = $("err"); err.classList.remove("show");
-  const f = form.elements, btn = $("go");
-  const body = {
-    age: parseInt(f.age.value, 10),
-    gender: form.querySelector("[name=gender]:checked").value,
-    scholarship: +f.scholarship.checked, hypertension: +f.hypertension.checked,
-    diabetes: +f.diabetes.checked, alcoholism: +f.alcoholism.checked,
-    handicap: parseInt(f.handicap.value, 10), neighbourhood: f.neighbourhood.value,
-    scheduled_date: f.scheduled_date.value, appointment_date: f.appointment_date.value
-  };
-  if(Number.isNaN(body.age) || !body.scheduled_date || !body.appointment_date){
-    err.textContent = "Please fill in age and both dates."; err.classList.add("show"); return;
-  }
-  btn.disabled = true; btn.textContent = "Scoring…";
-  try{
-    const r = await fetch("/api/predict", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
-    const d = await r.json();
-    if(!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Check the values and try again.");
-    show(d, body);
-  }catch(ex){
-    err.textContent = ex.message || "Could not reach the model."; err.classList.add("show");
-  }finally{
-    btn.disabled = false; btn.textContent = "Predict attendance";
-  }
-});
+/* batch */
+const COLS="age,gender,scholarship,hypertension,diabetes,alcoholism,handicap,neighbourhood,scheduled_date,appointment_date";
+const dl=(name,text)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=name;a.click()};
+$("tpl").onclick=()=>dl("attendly-template.csv",COLS+"\n35,F,0,0,0,0,0,JARDIM CAMBURI,"+iso(new Date())+","+addDays(iso(new Date()),14)+"\n");
+const flag=v=>/^(1|true|yes|y)$/i.test(v||"")?1:0;
+let LAST=[];
+$("file").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const er=$("berr");er.classList.remove("show");$("fname").textContent=f.name;
+  const lines=(await f.text()).trim().split(/\r?\n/).filter(Boolean);
+  const hd=lines.shift().split(",").map(s=>s.trim().toLowerCase().replace(/^"|"$/g,""));
+  const miss=COLS.split(",").filter(c=>!hd.includes(c));
+  if(miss.length||!lines.length){er.textContent=miss.length?"Missing columns: "+miss.join(", "):"The file has no data rows.";er.classList.add("show");return}
+  const bodies=lines.slice(0,300).map(l=>{const c=l.split(",").map(s=>s.trim().replace(/^"|"$/g,"")),r={};hd.forEach((h,i)=>r[h]=c[i]);
+    return{age:+r.age,gender:(r.gender||"F").toUpperCase()[0],scholarship:flag(r.scholarship),hypertension:flag(r.hypertension),diabetes:flag(r.diabetes),alcoholism:flag(r.alcoholism),handicap:+r.handicap||0,neighbourhood:(r.neighbourhood||"").toUpperCase(),scheduled_date:r.scheduled_date,appointment_date:r.appointment_date}});
+  $("fname").textContent=f.name+": scoring "+bodies.length+" rows…";
+  const res=await pool(bodies,b=>api(b),8);LAST=bodies.map((b,i)=>({b,r:res[i]}));
+  const ok=LAST.filter(x=>!x.r.error),bad=LAST.length-ok.length;
+  $("fname").textContent=f.name+": done"+(bad?` (${bad} rows skipped, invalid values)`:"");
+  if(!ok.length){er.textContent="No rows could be scored. Check the neighbourhood spelling and date format.";er.classList.add("show");return}
+  $("bout").hidden=false;$("b-n").textContent=ok.length;$("b-f").textContent=ok.filter(x=>x.r.prediction).length;
+  $("b-a").textContent=pct(ok.reduce((s,x)=>s+x.r.no_show_probability,0)/ok.length)+"%";
+  const bins=Array(10).fill(0);ok.forEach(x=>bins[Math.min(9,Math.floor(x.r.no_show_probability*10))]++);const mx=Math.max(...bins);
+  $("bh").innerHTML=bins.map(v=>`<div style="height:${Math.max(3,v/mx*100)}%" title="${v} patients"></div>`).join("");
+  const tb=$("bt");tb.innerHTML="";ok.slice(0,40).forEach((x,i)=>{const tr=document.createElement("tr");
+    [i+1,x.b.age,x.b.neighbourhood,x.r.lead_time_days+"d",pct(x.r.no_show_probability)+"%"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});
+    const t=document.createElement("td");t.className=x.r.prediction?"y":"n";t.textContent=x.r.prediction?"Likely miss":"Likely attend";tr.append(t);tb.append(tr)})});
+$("bdl").onclick=()=>dl("attendly-results.csv",COLS+",risk_percent,likely_miss\n"+LAST.filter(x=>!x.r.error).map(x=>[...COLS.split(",").map(c=>/neigh/.test(c)?`"${x.b[c]}"`:x.b[c]),pct(x.r.no_show_probability),x.r.prediction].join(",")).join("\n"));
 
-function show(d, body){
-  const p = d.no_show_probability, high = d.prediction === 1;
-  placeTick(d.threshold);
-  $("fill").classList.toggle("high", high);
-  $("fill").style.strokeDashoffset = 100 - p*100;
-  $("num").textContent = Math.round(p*100) + "%";
-  $("hint").textContent = "Latest prediction";
-  $("verdict").textContent = high ? "Likely to miss" : "Likely to attend";
-  $("advice").textContent = high
-    ? "Send a reminder, offer easy rescheduling, or consider a standby booking."
-    : "Risk is under the alert level. A standard reminder is enough.";
-  $("f-lead").textContent = d.lead_time_days;
-  $("f-thr").textContent = Math.round(d.threshold*100) + "%";
-  const tr = $("tier"); tr.hidden = false;
-  const lv = p < d.threshold ? ["low","Low risk"] : p < 0.30 ? ["mid","Elevated"] : ["high","High risk"];
-  tr.className = "tier " + lv[0]; tr.textContent = lv[1];
-  pushH(d, body); whatif(body);
-}
-
-/* what-if: same patient, different lead times */
-async function whatif(b){
-  const leads = [0,3,7,14,30,60], box = $("wi");
-  try{
-    const res = await Promise.all(leads.map(async n => {
-      const s = new Date(b.scheduled_date + "T00:00:00"); s.setDate(s.getDate() + n);
-      const r = await fetch("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...b, appointment_date: iso(s)})});
-      if(!r.ok) throw 0; return [n, (await r.json()).no_show_probability];
-    }));
-    const hi = Math.max(...res.map(x => x[1])), lo = Math.min(...res.map(x => x[1]));
-    box.innerHTML = "";
-    res.forEach(([n,p]) => {
-      const row = document.createElement("div"); row.className = "bar-row" + (p === lo ? " best" : "");
-      const a = document.createElement("span"); a.textContent = n + "d";
-      const w = document.createElement("div"); const i = document.createElement("i"); i.style.width = Math.max(4, p/hi*100) + "%"; w.append(i);
-      const v = document.createElement("span"); v.textContent = Math.round(p*100) + "%";
-      row.append(a, w, v); box.append(row);
-    });
-    const L = x => res.find(r => r[1] === x)[0];
-    $("wi-note").textContent = `For this patient, risk ranges from ${Math.round(lo*100)}% (${L(lo)} days out) to ${Math.round(hi*100)}% (${L(hi)} days out). Shorter waits mean fewer no-shows.`;
-  }catch(e){ $("wi-note").textContent = ""; }
-}
-
-/* scenarios */
-const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
-const PRESETS = [
-  {age:17,g:"M",lead:45,c:[]}, {age:68,g:"F",lead:5,c:["hypertension","diabetes"]},
-  {age:30,g:"F",lead:0,c:[]}, {age:24,g:"F",lead:30,c:["scholarship"]}
-];
-$("presets").addEventListener("click", e => {
-  const k = e.target.dataset.p; if(k === undefined) return;
-  const p = PRESETS[k], f = form.elements;
-  f.age.value = p.age; form.querySelector(`[name=gender][value=${p.g}]`).checked = true;
-  ["hypertension","diabetes","alcoholism","scholarship"].forEach(n => f[n].checked = p.c.includes(n));
-  f.handicap.value = 0; f.scheduled_date.value = addDays(0); f.appointment_date.value = addDays(p.lead);
-  form.requestSubmit();
-});
-
-/* history */
-const HK = "attendly-history";
-const loadH = () => { try{ return JSON.parse(localStorage.getItem(HK)) || []; }catch(e){ return []; } };
-function pushH(d, b){
-  const h = loadH();
-  h.unshift({t:new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}), age:b.age, hood:b.neighbourhood, lead:d.lead_time_days, p:Math.round(d.no_show_probability*100), flag:d.prediction});
-  try{ localStorage.setItem(HK, JSON.stringify(h.slice(0,20))); }catch(e){}
-  renderH();
-}
-function renderH(){
-  const h = loadH(), box = $("hist"); box.innerHTML = "";
-  if(!h.length){ box.innerHTML = '<p class="empty">No predictions yet.</p>'; return; }
-  const tb = document.createElement("table");
-  tb.innerHTML = "<thead><tr><th>Time</th><th>Age</th><th>Neighbourhood</th><th>Lead</th><th>Risk</th><th>Result</th></tr></thead>";
-  const body = document.createElement("tbody");
-  h.slice(0,8).forEach(x => {
-    const tr = document.createElement("tr");
-    [x.t, x.age, x.hood, x.lead + "d", x.p + "%"].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.append(td); });
-    const r = document.createElement("td"); r.className = "fl " + (x.flag ? "y" : "n"); r.textContent = x.flag ? "Likely miss" : "Likely attend"; tr.append(r);
-    body.append(tr);
-  });
-  tb.append(body); box.append(tb);
-}
-$("clr").onclick = () => { try{ localStorage.removeItem(HK); }catch(e){} renderH(); };
-$("csv").onclick = () => {
-  const h = loadH(); if(!h.length) return;
-  const rows = ["time,age,neighbourhood,lead_days,risk_percent,likely_miss", ...h.map(x => [x.t,x.age,`"${x.hood}"`,x.lead,x.p,x.flag].join(","))];
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"})); a.download = "attendly-predictions.csv"; a.click();
-};
-
-/* theme */
-(function(){
-  let s = null; try{ s = localStorage.getItem("attendly-theme"); }catch(e){}
-  if(!s) s = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.dataset.theme = s;
-  $("theme").onclick = () => {
-    const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = n; try{ localStorage.setItem("attendly-theme", n); }catch(e){}
-  };
-})();
-renderH();
+/* insights */
+async function insights(){if(loaded||!META)return;loaded=true;
+  const M=[["No-shows caught",META.no_show_recall],["Alert precision",META.no_show_precision],["ROC-AUC",META.test_roc_auc],["PR-AUC",META.test_pr_auc],["Baseline PR-AUC",.2019]];
+  $("metrics").innerHTML=M.map(([l,v])=>`<div class="mrow"><span>${l}</span><div><i style="width:${v*100}%"></i></div><span>${pct(v)}%</span></div>`).join("");
+  const xs=[0,5,10,20,30,45,60,90],ages=[20,45,70],s0=iso(new Date()),hood=$("hood").value;
+  const jobs=ages.flatMap(a=>xs.map(x=>({age:a,gender:"F",scholarship:0,hypertension:0,diabetes:0,alcoholism:0,handicap:0,neighbourhood:hood,scheduled_date:s0,appointment_date:addDays(s0,x)})));
+  const res=await pool(jobs,b=>api(b),8);
+  if(res.some(r=>r.error)){$("chart").innerHTML='<p class="muted">Could not load the chart. Is the API running?</p>';loaded=false;return}
+  const S=ages.map((a,i)=>res.slice(i*xs.length,(i+1)*xs.length).map(r=>r.no_show_probability)),cols=["#18C6E6","#5B2BFF","#FF3D81"];
+  const W=560,H=250,L=42,B=30,T=12,R=14,ym=Math.max(...S.flat())*1.12,X=i=>L+i*(W-L-R)/(xs.length-1),Y=v=>H-B-v/ym*(H-B-T);
+  let g="";for(let k=0;k<=4;k++){const v=ym*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#E4DFF7"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#6B6791">${pct(v)}%</text>`}
+  xs.forEach((x,i)=>g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#6B6791">${x}d</text>`);
+  S.forEach((v,j)=>{g+=`<path d="${v.map((y,i)=>(i?"L":"M")+X(i)+" "+Y(y)).join("")}" fill="none" stroke="${cols[j]}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`+v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="4" fill="#fff" stroke="${cols[j]}" stroke-width="2.5"/>`).join("")});
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%" role="img" aria-label="Risk by waiting time for three ages">${g}</svg>`}
 init();
 </script>
 </body>
