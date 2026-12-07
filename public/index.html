@@ -8,11 +8,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B3B3C'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23FF7A59' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0B3B3C; --ink-2:#2F5B5C; --paper:#F2F5F3; --card:#FFFFFF; --line:#D5DEDA;
-  --attend:#12A38B; --risk:#FF7A59; --risk-deep:#C8431F; --mint:#DDF1EB;
+  --attend:#12A38B;--mast:#0B3B3C;--sun:#FFC93C;--sky:#5B7CFF; --risk:#FF7A59; --risk-deep:#C8431F; --mint:#DDF1EB;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -23,7 +23,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--risk);outline-offset:2px;border-radius:6px}
 
 /* masthead */
-.mast{background:var(--ink);color:#fff;padding:0 clamp(18px,5vw,64px)}
+.mast{background:radial-gradient(900px 420px at 88% -10%,rgba(91,124,255,.45),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(255,122,89,.35),transparent 60%),var(--mast);color:#fff;padding:0 clamp(18px,5vw,64px)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em}
 .logo svg{width:34px;height:34px}
@@ -33,11 +33,11 @@ a{color:inherit}
 .dot.off{background:var(--risk)}
 .hero{padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,64px);display:grid;gap:34px;grid-template-columns:1.25fr .75fr;align-items:end}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:.98;letter-spacing:-.035em;max-width:13ch}
-h1 em{font-style:normal;color:var(--risk)}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--risk));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{color:#BFE0D8;font-size:1.08rem;max-width:44ch;margin-top:20px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);border-radius:16px;overflow:hidden}
-.stats div{background:var(--ink);padding:16px 18px}
-.stats b{display:block;font-family:var(--display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+.stats div{background:rgba(7,40,41,.86);padding:16px 18px}
+.stats b{display:block;color:var(--sun);font-family:var(--display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
 .stats span{font-size:.82rem;color:#9FC9BF}
 
 /* workspace */
@@ -55,7 +55,7 @@ input:hover,select:hover{border-color:#9DB5AE}
 .seg label{cursor:pointer}
 .seg input{position:absolute;opacity:0}
 .seg span{display:block;padding:9px 22px;border-radius:9px;font-weight:600;font-size:.92rem}
-.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:checked+span{background:var(--attend);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--risk)}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{cursor:pointer}
@@ -73,9 +73,8 @@ button.go[disabled]{opacity:.6;cursor:wait}
 /* result */
 aside{position:sticky;top:20px;align-self:start}
 .gauge{width:100%;max-width:380px;margin:6px auto 0;display:block}
-.track{stroke:#E3EAE7}
-.fill{stroke:var(--attend);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .3s}
-.fill.high{stroke:var(--risk)}
+.track{stroke:var(--line)}
+.fill{stroke:url(#grad);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
 .num{font:800 46px var(--display);fill:var(--ink);letter-spacing:-.03em}
 .cap{font:500 12px var(--body);fill:var(--ink-2)}
 .tick{stroke:var(--ink);stroke-width:2.5}
@@ -87,6 +86,28 @@ aside{position:sticky;top:20px;align-self:start}
 .facts b{display:block;font-family:var(--display);font-size:1.25rem}
 .facts span{font-size:.82rem;color:var(--ink-2)}
 .note{margin-top:16px;font-size:.8rem;color:var(--ink-2)}
+.card{box-shadow:0 18px 40px -30px rgba(11,59,60,.45)}
+aside.card{background:linear-gradient(90deg,var(--attend),var(--sun),var(--risk)) top/100% 5px no-repeat,var(--card)}
+[data-theme=dark]{color-scheme:dark;--paper:#071A1B;--card:#0F2A2B;--line:#244647;--ink:#E7F4F0;--ink-2:#9FC3BC;--mint:#14423C;--mast:#051415}
+.theme{background:rgba(255,255,255,.12);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.theme:hover{background:rgba(255,255,255,.22)}
+.presets{margin:-8px 0 22px}.presets b{font-size:.8rem;color:var(--ink-2);align-self:center;margin-right:2px}
+.presets button{font:500 .85rem var(--body);color:var(--ink);background:var(--card);border:1.5px dashed var(--sky);border-radius:99px;padding:7px 14px;cursor:pointer}
+.presets button:hover{background:var(--sky);color:#fff;border-style:solid}
+.tier{display:inline-block;font:500 .75rem "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:99px;margin-bottom:8px}
+.tier.low{background:var(--mint);color:var(--attend)}.tier.mid{background:var(--sun);color:#3A2A00}.tier.high{background:var(--risk);color:#2A0F07}
+.wi{font:700 1rem var(--display);margin:24px 0 10px}
+.bar-row{display:grid;grid-template-columns:38px 1fr 44px;gap:10px;align-items:center;font:500 .82rem "DM Mono",monospace;margin-bottom:7px}
+.bar-row i{display:block;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--risk));transition:width .6s}
+.bar-row.best i{background:var(--attend)}
+.hist{grid-column:1/-1}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hh button{font:600 .85rem var(--body);background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;margin-left:6px}
+.hist table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+.hist th{text-align:left;color:var(--ink-2);font-weight:500;font-size:.8rem;padding:6px 8px}
+.hist td{padding:10px 8px;border-top:1px solid var(--line);font-family:"DM Mono",monospace}
+.hist td.fl{font-family:var(--body);font-weight:600}.hist .y{color:var(--risk-deep)}.hist .n{color:var(--attend)}
+.empty{color:var(--ink-2);margin-top:12px}
 @media(max-width:900px){.hero,main{grid-template-columns:1fr}aside{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -98,7 +119,7 @@ aside{position:sticky;top:20px;align-self:start}
       <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><rect x="7" y="9" width="20" height="17" rx="4" fill="none" stroke="#0B3B3C" stroke-width="2.4"/><path d="M12 6v5M22 6v5" stroke="#0B3B3C" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 18l3.4 3.4 6-7" fill="none" stroke="#FF7A59" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Attendly
     </a>
-    <div class="pill"><i class="dot" id="dot"></i><span id="status">Connecting to model…</span></div>
+    <div style="display:flex;gap:14px;align-items:center"><button class="theme" id="theme" aria-label="Toggle dark mode" type="button">◐</button><div class="pill"><i class="dot" id="dot"></i><span id="status">Connecting to model…</span></div></div>
   </div>
   <section class="hero">
     <div>
@@ -118,6 +139,8 @@ aside{position:sticky;top:20px;align-self:start}
   <section class="card" aria-labelledby="t-form">
     <h2 id="t-form">Score an appointment</h2>
     <p class="sub">Enter the booking details. The model returns the chance the patient does not show.</p>
+    <div class="chips presets" id="presets"><b>Try a scenario</b>
+      <button type="button" data-p="0">Teen, booked far ahead</button><button type="button" data-p="1">Older, chronic conditions</button><button type="button" data-p="2">Same-day booking</button><button type="button" data-p="3">Scholarship, long wait</button></div>
     <form id="form" novalidate>
       <fieldset>
         <legend>Patient</legend>
@@ -161,19 +184,28 @@ aside{position:sticky;top:20px;align-self:start}
     <h2>No-show risk</h2>
     <p class="sub" id="hint">Run a prediction to see the result.</p>
     <svg class="gauge" viewBox="0 0 200 128" role="img" aria-label="Risk gauge">
+      <defs><linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#12A38B"/><stop offset=".45" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF5A3C"/></linearGradient></defs>
       <path class="track" d="M10 100A90 90 0 0 1 190 100" fill="none" stroke-width="16" stroke-linecap="round"/>
       <path class="fill" id="fill" d="M10 100A90 90 0 0 1 190 100" pathLength="100" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>
       <line class="tick" id="tick" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>
       <text class="num" id="num" x="100" y="94" text-anchor="middle">–</text>
       <text class="cap" x="100" y="116" text-anchor="middle">chance of missing</text>
     </svg>
-    <div class="verdict"><h3 id="verdict">Waiting for input</h3><p id="advice"></p></div>
+    <div class="verdict"><span class="tier" id="tier" hidden></span><h3 id="verdict">Waiting for input</h3><p id="advice"></p></div>
     <div class="facts">
       <div><b id="f-lead">–</b><span>days between booking and visit</span></div>
       <div><b id="f-thr">–</b><span>risk level that triggers an alert</span></div>
     </div>
+    <h4 class="wi">What if the visit were sooner?</h4>
+    <div id="wi"><p class="empty">Same patient, different waiting times. Appears after a prediction.</p></div>
+    <p class="note" id="wi-note"></p>
     <p class="note">Decision support, not a guarantee. Alerts are tuned to catch most no-shows, so many flagged patients will still attend.</p>
   </aside>
+<section class="card hist" aria-labelledby="t-h">
+    <div class="hh"><div><h2 id="t-h">Recent predictions</h2><p class="sub" style="margin-bottom:0">Saved in this browser only.</p></div>
+    <div><button id="csv" type="button">Export CSV</button><button id="clr" type="button">Clear</button></div></div>
+    <div id="hist"></div>
+  </section>
 </main>
 
 <script>
@@ -233,7 +265,7 @@ form.addEventListener("submit", async e => {
     const r = await fetch("/api/predict", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
     const d = await r.json();
     if(!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Check the values and try again.");
-    show(d);
+    show(d, body);
   }catch(ex){
     err.textContent = ex.message || "Could not reach the model."; err.classList.add("show");
   }finally{
@@ -241,7 +273,7 @@ form.addEventListener("submit", async e => {
   }
 });
 
-function show(d){
+function show(d, body){
   const p = d.no_show_probability, high = d.prediction === 1;
   placeTick(d.threshold);
   $("fill").classList.toggle("high", high);
@@ -254,7 +286,91 @@ function show(d){
     : "Risk is under the alert level. A standard reminder is enough.";
   $("f-lead").textContent = d.lead_time_days;
   $("f-thr").textContent = Math.round(d.threshold*100) + "%";
+  const tr = $("tier"); tr.hidden = false;
+  const lv = p < d.threshold ? ["low","Low risk"] : p < 0.30 ? ["mid","Elevated"] : ["high","High risk"];
+  tr.className = "tier " + lv[0]; tr.textContent = lv[1];
+  pushH(d, body); whatif(body);
 }
+
+/* what-if: same patient, different lead times */
+async function whatif(b){
+  const leads = [0,3,7,14,30,60], box = $("wi");
+  try{
+    const res = await Promise.all(leads.map(async n => {
+      const s = new Date(b.scheduled_date + "T00:00:00"); s.setDate(s.getDate() + n);
+      const r = await fetch("/api/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...b, appointment_date: iso(s)})});
+      if(!r.ok) throw 0; return [n, (await r.json()).no_show_probability];
+    }));
+    const hi = Math.max(...res.map(x => x[1])), lo = Math.min(...res.map(x => x[1]));
+    box.innerHTML = "";
+    res.forEach(([n,p]) => {
+      const row = document.createElement("div"); row.className = "bar-row" + (p === lo ? " best" : "");
+      const a = document.createElement("span"); a.textContent = n + "d";
+      const w = document.createElement("div"); const i = document.createElement("i"); i.style.width = Math.max(4, p/hi*100) + "%"; w.append(i);
+      const v = document.createElement("span"); v.textContent = Math.round(p*100) + "%";
+      row.append(a, w, v); box.append(row);
+    });
+    const L = x => res.find(r => r[1] === x)[0];
+    $("wi-note").textContent = `For this patient, risk ranges from ${Math.round(lo*100)}% (${L(lo)} days out) to ${Math.round(hi*100)}% (${L(hi)} days out). Shorter waits mean fewer no-shows.`;
+  }catch(e){ $("wi-note").textContent = ""; }
+}
+
+/* scenarios */
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const PRESETS = [
+  {age:17,g:"M",lead:45,c:[]}, {age:68,g:"F",lead:5,c:["hypertension","diabetes"]},
+  {age:30,g:"F",lead:0,c:[]}, {age:24,g:"F",lead:30,c:["scholarship"]}
+];
+$("presets").addEventListener("click", e => {
+  const k = e.target.dataset.p; if(k === undefined) return;
+  const p = PRESETS[k], f = form.elements;
+  f.age.value = p.age; form.querySelector(`[name=gender][value=${p.g}]`).checked = true;
+  ["hypertension","diabetes","alcoholism","scholarship"].forEach(n => f[n].checked = p.c.includes(n));
+  f.handicap.value = 0; f.scheduled_date.value = addDays(0); f.appointment_date.value = addDays(p.lead);
+  form.requestSubmit();
+});
+
+/* history */
+const HK = "attendly-history";
+const loadH = () => { try{ return JSON.parse(localStorage.getItem(HK)) || []; }catch(e){ return []; } };
+function pushH(d, b){
+  const h = loadH();
+  h.unshift({t:new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}), age:b.age, hood:b.neighbourhood, lead:d.lead_time_days, p:Math.round(d.no_show_probability*100), flag:d.prediction});
+  try{ localStorage.setItem(HK, JSON.stringify(h.slice(0,20))); }catch(e){}
+  renderH();
+}
+function renderH(){
+  const h = loadH(), box = $("hist"); box.innerHTML = "";
+  if(!h.length){ box.innerHTML = '<p class="empty">No predictions yet.</p>'; return; }
+  const tb = document.createElement("table");
+  tb.innerHTML = "<thead><tr><th>Time</th><th>Age</th><th>Neighbourhood</th><th>Lead</th><th>Risk</th><th>Result</th></tr></thead>";
+  const body = document.createElement("tbody");
+  h.slice(0,8).forEach(x => {
+    const tr = document.createElement("tr");
+    [x.t, x.age, x.hood, x.lead + "d", x.p + "%"].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.append(td); });
+    const r = document.createElement("td"); r.className = "fl " + (x.flag ? "y" : "n"); r.textContent = x.flag ? "Likely miss" : "Likely attend"; tr.append(r);
+    body.append(tr);
+  });
+  tb.append(body); box.append(tb);
+}
+$("clr").onclick = () => { try{ localStorage.removeItem(HK); }catch(e){} renderH(); };
+$("csv").onclick = () => {
+  const h = loadH(); if(!h.length) return;
+  const rows = ["time,age,neighbourhood,lead_days,risk_percent,likely_miss", ...h.map(x => [x.t,x.age,`"${x.hood}"`,x.lead,x.p,x.flag].join(","))];
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"})); a.download = "attendly-predictions.csv"; a.click();
+};
+
+/* theme */
+(function(){
+  let s = null; try{ s = localStorage.getItem("attendly-theme"); }catch(e){}
+  if(!s) s = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = s;
+  $("theme").onclick = () => {
+    const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = n; try{ localStorage.setItem("attendly-theme", n); }catch(e){}
+  };
+})();
+renderH();
 init();
 </script>
 </body>
