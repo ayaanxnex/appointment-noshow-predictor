@@ -9,14 +9,14 @@ def test_saved_model_prediction():
     model = joblib.load(model_path)
 
     sample = pd.DataFrame([{
-        "Age": 35,
-        "Gender": "F",
+        "Age": 20,
+        "Gender": "M",
         "Scholarship": 0,
         "Hipertension": 0,
         "Diabetes": 0,
         "Alcoholism": 0,
         "Handcap": 0,
-        "Neighbourhood": "JARDIM CAMBURI",
+        "Neighbourhood": "JABOUR",
         "LeadTimeDays": 10,
         "AppointmentWeekday": 2,
         "ScheduledWeekday": 0,
