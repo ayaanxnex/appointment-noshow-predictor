@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235B2BFF'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("attendly-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("attendly-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="tech";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 /* ---------- Theme tokens: default = Original (vivid) ---------- */
 :root{color-scheme:light;
@@ -79,12 +79,15 @@ body{font-family:var(--b);background:var(--bg);color:var(--ink);line-height:1.5;
 .hero-bg:before,.hero-bg:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
 .hero-bg:before{width:420px;height:420px;right:-90px;top:-140px;background:radial-gradient(circle,var(--glow1),transparent 68%)}
 .hero-bg:after{width:380px;height:380px;left:30%;bottom:-220px;background:radial-gradient(circle,var(--glow2),transparent 68%)}
-.nav{display:flex;justify-content:space-between;align-items:center;height:72px;position:relative;z-index:5;flex-wrap:wrap;gap:10px}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:72px;padding:8px 0;position:relative;z-index:5;flex-wrap:wrap;gap:10px}
 .navr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:800 1.3rem var(--d);letter-spacing:-.03em}
 .logo svg{width:36px;height:36px}
 .live{font-size:.82rem;display:flex;align-items:center;gap:8px;background:var(--glass);padding:7px 14px;border-radius:99px}
 .dot{width:9px;height:9px;border-radius:50%;background:#ccc}.dot.on{background:#5CFFB1;box-shadow:0 0 0 4px rgba(92,255,177,.3)}.dot.off{background:#FFD166}
+.clock{display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--glassb);padding:7px 14px;border-radius:99px;font-size:.82rem;backdrop-filter:blur(8px);white-space:nowrap}
+.clock b{font:700 .95rem var(--d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock span{color:var(--lede)}
 .thwrap{position:relative}
 .thbtn{font:600 .82rem var(--b);color:var(--herotx);background:var(--glass);border:1px solid var(--glassb);padding:7px 14px;border-radius:99px;cursor:pointer;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
 .thbtn:hover{border-color:var(--herotx)}
@@ -158,6 +161,8 @@ th{text-align:left;font-size:.76rem;color:var(--mut);padding:6px 8px}td{padding:
   <div class="nav">
     <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" style="fill:var(--logo-bg)"/><rect x="7" y="9" width="22" height="19" rx="5" fill="none" style="stroke:var(--logo-fg)" stroke-width="2.6"/><path d="M13 6v5M23 6v5" style="stroke:var(--logo-fg)" stroke-width="2.6" stroke-linecap="round"/><path d="M13 19l4 4 7-8" fill="none" style="stroke:var(--logo-ck)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Attendly</div>
     <div class="navr">
+      <div class="clock" role="timer" aria-label="Current time"><b id="clk-t">--:--:--</b><span id="clk-d"></span></div>
+      <button class="thbtn" id="modebtn" type="button" aria-label="Switch between dark and light mode">🌙 Dark</button>
       <div class="thwrap">
         <button class="thbtn" id="thbtn" type="button" aria-haspopup="true" aria-expanded="false">🎨 Theme ▾</button>
         <div class="thpanel" id="thpanel" hidden><h5>Choose a theme</h5><div id="thlist"></div></div>
@@ -257,20 +262,35 @@ const THEMES=[
  {id:"mint",name:"Light Modern",sub:"Teal-green",meta:"#BDF2E3",sw:"linear-gradient(135deg,#BDF2E3,#0EA582)"},
  {id:"gold",name:"Elegant Dark",sub:"Gold",meta:"#120F08",sw:"linear-gradient(135deg,#1E180B,#F5B93A)"},
  {id:"blush",name:"Soft Gradient",sub:"Pink-orange",meta:"#FFC2D4",sw:"linear-gradient(135deg,#FFC2D4,#FF9A3D)"}];
+const DARK=["tech","gold"];
 $("thlist").innerHTML=THEMES.map(t=>`<button class="thopt" type="button" data-theme="${t.id}" aria-pressed="false" style="--sw:${t.sw}"><span class="thsw"></span><span>${t.name}<small>${t.sub}</small></span></button>`).join("");
 function setTheme(id,save){if(!THEMES.some(t=>t.id===id))id="vivid";
+  const dark=DARK.includes(id);
   document.documentElement.setAttribute("data-theme",id);
   document.querySelector('meta[name="theme-color"]').content=THEMES.find(t=>t.id===id).meta;
   document.querySelectorAll(".thopt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===id));
-  if(save){try{localStorage.setItem("attendly-theme",id)}catch(e){}}}
+  $("modebtn").textContent=dark?"☀️ Light":"🌙 Dark";
+  if(save){try{localStorage.setItem("attendly-theme",id);localStorage.setItem(dark?"attendly-last-dark":"attendly-last-light",id)}catch(e){}}}
 const thp=$("thpanel"),thb=$("thbtn");
 const thToggle=open=>{thp.hidden=!open;thb.setAttribute("aria-expanded",open)};
 thb.addEventListener("click",e=>{e.stopPropagation();thToggle(thp.hidden)});
 $("thlist").addEventListener("click",e=>{const b=e.target.closest(".thopt");if(b)setTheme(b.dataset.theme,true)});
+$("modebtn").addEventListener("click",()=>{
+  const cur=document.documentElement.getAttribute("data-theme"),dark=DARK.includes(cur);
+  let next=dark?"vivid":"tech";
+  try{next=localStorage.getItem(dark?"attendly-last-light":"attendly-last-dark")||next}catch(e){}
+  setTheme(next,true)});
 document.addEventListener("click",e=>{if(!e.target.closest(".thwrap"))thToggle(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")thToggle(false)});
 let saved=null;try{saved=localStorage.getItem("attendly-theme")}catch(e){}
-setTheme(saved||"vivid",false);
+/* first visit follows the device's dark/light setting */
+setTheme(saved||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"tech":"vivid"),false);
+
+/* live clock */
+function tickClock(){const n=new Date();
+  $("clk-t").textContent=n.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  $("clk-d").textContent=n.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})}
+tickClock();setInterval(tickClock,1000);
 
 /* tabs */
 document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;
