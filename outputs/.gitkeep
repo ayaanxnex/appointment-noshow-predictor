@@ -1,0 +1,3 @@
+A .gitkeep file is used to keep an otherwise empty folder in a Git repository.
+Why do we need it?
+Git does not track empty directories. It only tracks files
