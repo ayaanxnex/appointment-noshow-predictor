@@ -1,14 +1,11 @@
 
 from pathlib import Path
-
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
-
 
 DATA_PATH = Path("data/processed/appointments_features.csv")
 TRAIN_PATH = Path("data/processed/train.csv")
 TEST_PATH = Path("data/processed/test.csv")
-
 
 def prepare_split():
     df = pd.read_csv(
@@ -18,7 +15,6 @@ def prepare_split():
             "AppointmentID": "string",
         },
     )
-
     X = df.drop(columns=["NoShow"])
     y = df["NoShow"]
     groups = df["PatientId"]
@@ -29,6 +25,7 @@ def prepare_split():
         shuffle=True,
         random_state=42,
     )
+
 
     train_idx, test_idx = next(
         splitter.split(X, y, groups=groups)

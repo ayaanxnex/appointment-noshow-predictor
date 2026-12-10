@@ -41,13 +41,14 @@ def clean_data():
     print("Rows before cleaning:", initial_rows)
     print("Invalid scheduling/date records:", int(invalid_dates.sum()))
 
-    df = df.loc[~invalid_dates].copy()
+    df = df.loc[~invalid_dates].copy() 
 
     # Remove impossible negative ages
     negative_age = df["Age"] < 0
     print("Negative age records:", int(negative_age.sum()))
 
     df = df.loc[~negative_age].copy()
+
 
     # Save cleaned dataset
     CLEAN_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -56,6 +57,8 @@ def clean_data():
     print("Rows after cleaning:", len(df))
     print("Rows removed:", initial_rows - len(df))
     print("Saved cleaned data to:", CLEAN_PATH)
+    
+
 
 
 if __name__ == "__main__":

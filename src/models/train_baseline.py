@@ -13,7 +13,6 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 TRAIN_PATH = Path("data/processed/train.csv")
 
-
 def train_baseline():
     df = pd.read_csv(
         TRAIN_PATH,
